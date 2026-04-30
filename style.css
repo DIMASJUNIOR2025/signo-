@@ -1,0 +1,358 @@
+
+/* =========================================================================
+   1. VARIÁVEIS CSS (Design Tokens)
+   Centraliza as cores e valores reutilizáveis para fácil manutenção.
+   ========================================================================= */
+:root {
+    --color-bg-dark:      #0d0d1a;    /* Fundo principal: azul-noite profundo */
+    --color-bg-mid:       #13132b;    /* Gradiente intermediário */
+    --color-bg-card:      #1a1a35;    /* Fundo dos cards */
+    --color-bg-card-hover:#1f1f3e;    /* Fundo dos cards ao hover */
+    --color-border:       rgba(255, 255, 255, 0.08); /* Bordas sutis */
+    --color-accent:       #a78bfa;    /* Roxo lilás: cor de destaque primária */
+    --color-accent-glow:  rgba(167, 139, 250, 0.25); /* Brilho do acento */
+    --color-accent-dark:  #7c3aed;    /* Roxo escuro para gradientes */
+    --color-gold:         #f4d35e;    /* Dourado: cor de destaque secundária */
+    --color-gold-glow:    rgba(244, 211, 94, 0.15);  /* Brilho dourado */
+    --color-text-primary: #e2e0f0;    /* Texto principal */
+    --color-text-muted:   #8b8aa8;    /* Texto secundário/muted */
+    --radius-card:        1.25rem;    /* Border-radius padrão dos cards */
+    --font-display:       'Georgia', 'Times New Roman', serif; /* Fonte display */
+    --transition-std:     0.3s ease;  /* Transição padrão */
+}
+
+
+/* =========================================================================
+   2. RESET E ESTILOS GLOBAIS
+   ========================================================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-primary);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    /* Fundo com gradiente radial para criar profundidade */
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(167, 139, 250, 0.06) 0%, transparent 50%);
+}
+
+
+/* =========================================================================
+   3. NAVBAR
+   ========================================================================= */
+.navbar-custom {
+    background-color: rgba(13, 13, 26, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.85rem 0;
+}
+
+.navbar-custom .navbar-brand {
+    color: var(--color-accent) !important;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    transition: color var(--transition-std);
+}
+
+.navbar-custom .navbar-brand:hover {
+    color: var(--color-gold) !important;
+}
+
+
+/* =========================================================================
+   4. SEÇÃO HERO (Fundo e Layout)
+   ========================================================================= */
+.hero-section {
+    min-height: calc(100vh - 60px); /* Desconta a altura da navbar */
+    padding: 2.5rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* =========================================================================
+   5. ESTRELAS DECORATIVAS DE FUNDO
+   Elementos puramente decorativos para criar atmosfera astrológica.
+   ========================================================================= */
+.star {
+    position: absolute;
+    color: var(--color-accent);
+    opacity: 0.15;
+    font-size: 1.2rem;
+    pointer-events: none;
+    animation: twinkle 4s ease-in-out infinite;
+    user-select: none;
+}
+
+.star-1 { top: 10%;  left: 8%;   font-size: 1.5rem; animation-delay: 0s;    }
+.star-2 { top: 20%;  right: 10%; font-size: 0.9rem; animation-delay: 1.5s;  }
+.star-3 { top: 65%;  left: 5%;   font-size: 1rem;   animation-delay: 0.8s;  }
+.star-4 { top: 75%;  right: 7%;  font-size: 1.4rem; animation-delay: 2.2s;  }
+.star-5 { top: 40%;  right: 4%;  font-size: 0.8rem; animation-delay: 3s;    }
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.10; transform: scale(1);    }
+    50%       { opacity: 0.30; transform: scale(1.15); }
+}
+
+
+/* =========================================================================
+   6. CARDS
+   ========================================================================= */
+
+/* Card base: aparência escura e bordada */
+.form-card,
+.result-card {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-text-primary);
+    transition: transform var(--transition-std), box-shadow var(--transition-std);
+}
+
+/* Efeito de elevação sutil ao passar o mouse */
+.form-card:hover,
+.result-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--color-accent-glow) !important;
+}
+
+/* Card de resultado recebe destaque especial com borda dourada */
+.result-card {
+    border-color: rgba(167, 139, 250, 0.2);
+    box-shadow: 0 0 30px var(--color-accent-glow) !important;
+}
+
+/* Título do card */
+.card-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--color-text-primary);
+    letter-spacing: -0.02em;
+}
+
+/* Subtítulo do card */
+.card-subtitle {
+    color: var(--color-text-muted) !important;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================================================
+   7. ÍCONE E COMPONENTES DE FORMULÁRIO
+   ========================================================================= */
+
+/* Ícone grande centralizado no topo do card */
+.zodiac-icon {
+    font-size: 3rem;
+    color: var(--color-accent);
+    line-height: 1;
+    filter: drop-shadow(0 0 10px var(--color-accent-glow));
+}
+
+/* Rótulo dos campos */
+.form-label {
+    color: var(--color-text-primary);
+    font-size: 0.9rem;
+}
+
+/* Estilo do input de data */
+.form-control {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--color-border);
+    border-radius: 0.6rem;
+    color: var(--color-text-primary);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: border-color var(--transition-std), box-shadow var(--transition-std);
+}
+
+/* Correção para o ícone do seletor de data em navegadores WebKit (Chrome/Edge) */
+.form-control::-webkit-calendar-picker-indicator {
+    filter: invert(0.7);
+    cursor: pointer;
+}
+
+/* Estado de foco do input */
+.form-control:focus {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-glow);
+    color: var(--color-text-primary);
+    outline: none;
+}
+
+/* Texto auxiliar abaixo do input */
+.form-text {
+    color: var(--color-text-muted) !important;
+    font-size: 0.8rem;
+}
+
+/* Cor do ícone de acento no label */
+.text-accent {
+    color: var(--color-accent) !important;
+}
+
+
+/* =========================================================================
+   8. BOTÃO PERSONALIZADO
+   ========================================================================= */
+.btn-zodiac {
+    background: linear-gradient(135deg, var(--color-accent-dark) 0%, var(--color-accent) 100%);
+    border: none;
+    border-radius: 0.75rem;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    padding: 0.8rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--transition-std), box-shadow var(--transition-std), filter var(--transition-std);
+}
+
+/* Brilho externo do botão */
+.btn-zodiac::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity var(--transition-std);
+}
+
+/* Efeito hover: eleva o botão e intensifica a sombra */
+.btn-zodiac:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+    filter: brightness(1.1);
+}
+
+.btn-zodiac:hover::before {
+    opacity: 1;
+}
+
+/* Efeito ao clicar: pressiona o botão */
+.btn-zodiac:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(124, 58, 237, 0.4);
+}
+
+
+/* =========================================================================
+   9. COMPONENTES DA PÁGINA DE RESULTADO
+   ========================================================================= */
+
+/* Símbolo zodiacal grande (Unicode) */
+.zodiac-symbol {
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--color-gold);
+    filter: drop-shadow(0 0 15px var(--color-gold-glow));
+    /* Animação suave de pulsação */
+    animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% { filter: drop-shadow(0 0 10px var(--color-gold-glow)); }
+    50%       { filter: drop-shadow(0 0 25px rgba(244, 211, 94, 0.4)); }
+}
+
+/* Label "Nascido(a) em DD/MM/YYYY" */
+.result-date-label {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+/* Nome do signo em fonte serifada e dourada */
+.sign-name {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+/* Descrição do signo */
+.sign-description {
+    font-size: 0.97rem;
+    line-height: 1.8;
+    color: var(--color-text-muted) !important;
+    text-align: justify;
+}
+
+
+/* =========================================================================
+   10. DIVISOR DECORATIVO
+   ========================================================================= */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-accent);
+    opacity: 0.4;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--color-accent), transparent);
+}
+
+
+/* =========================================================================
+   11. RESPONSIVIDADE
+   Ajustes para telas menores (smartphones)
+   ========================================================================= */
+@media (max-width: 576px) {
+
+    /* Reduz o tamanho do símbolo em mobile */
+    .zodiac-symbol {
+        font-size: 4rem;
+    }
+
+    /* Reduz o tamanho do nome do signo em mobile */
+    .sign-name {
+        font-size: 2.2rem;
+    }
+
+    /* Título do card menor em mobile */
+    .card-title {
+        font-size: 1.5rem;
+    }
+
+    /* Ícone principal menor em mobile */
+    .zodiac-icon {
+        font-size: 2.5rem;
+    }
+
+    /* Padding interno menor em mobile */
+    .form-card .card-body,
+    .result-card .card-body {
+        padding: 1.75rem !important;
+    }
+
+    /* Oculta estrelas decorativas em telas muito pequenas para não poluir */
+    .star {
+        display: none;
+    }
+}

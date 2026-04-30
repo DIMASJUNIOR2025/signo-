@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<signos>
+    <signo>
+        <signoNome>Áries</signoNome>
+        <dataInicio>21/03</dataInicio>
+        <dataFim>19/04</dataFim>
+        <descricao>Áries é um signo de fogo, conhecido por sua energia, coragem e determinação. Arianos são líderes naturais, impulsivos e apaixonados pela vida.</descricao>
+    </signo>
+
+    <signo>
+        <signoNome>Touro</signoNome>
+        <dataInicio>20/04</dataInicio>
+        <dataFim>20/05</dataFim>
+        <descricao>Touro é um signo de terra, representando estabilidade, lealdade e praticidade. Taurinos são confiáveis, pacientes e apreciam o conforto e a segurança.</descricao>
+    </signo>
+
+    <signo>
+        <signoNome>Gêmeos</signoNome>
+        <dataInicio>21/05</dataInicio>
+        <dataFim>20/06</dataFim>
+        <descricao>Gêmeos é um signo de ar, conhecido pela versatilidade, comunicação e curiosidade intelectual. Geminianos são adaptáveis, comunicativos e adorem novas informações.</descricao>
+    </signo>
+
+    <signo>
+        <signoNome>Câncer</signoNome>
+        <dataInicio>21/06</dataInicio>
+        <dataFim>22/07</dataFim>
+        <descricao>Câncer é um signo de água, simbolizando sensibilidade, intuição e proteção. Cancerianos são emotivos, família-orientados e muito leais com seus amigos.</descricao>
+    </signo>
+
+    <signo>
+        <signoNome>Leão</signoNome>
+        <dataInicio>23/07</dataInicio>
+        <dataFim>22/08</dataFim>
+        <descricao>Leão é um signo de fogo, representando confiança, criatividade e generosidade. Leoninos são líderes carismáticos, apaixonados e adoram estar em destaque.</descricao>
+    </signo>
+
+    <signo>
+        <signoNome>Virgem</signoNome>
+        <dataInicio>23/08</dataInicio>
+        <dataFim>22/09</dataFim>
+        <descricao>Virgem é um signo de terra, conhecido por sua atenção aos detalhes, análise e organização. Virginianos são práticos, perfeccionistas e extremamente úteis.</descricao>
+    </signo>
+
+    <signo>
+        <signoNome>Libra</signoNome>
+        <dataInicio>23/09</dataInicio>
+        <dataFim>22/10</dataFim>
+        <descricao>Libra é um signo de ar, representando equilíbrio, justiça e diplomacia. Librianos são sociáveis, elegantes e buscam always manter a harmonia nas relações.</descricao>
+    </signo>
+
+    <signo>
+        <signoNome>Escorpião</signoNome>
+        <dataInicio>23/10</dataInicio>
+        <dataFim>21/11</dataFim>
+        <descricao>Escorpião é um signo de água, simbolizando intensidade, mistério e transformação. Escorpianos são apaixonados, leais e possuem grande poder de regeneração.</descricao>
+    </signo>
+
+    <signo>
+        <signoNome>Sagitário</signoNome>
+        <dataInicio>22/11</dataInicio>
+        <dataFim>21/12</dataFim>
+        <descricao>Sagitário é um signo de fogo, conhecido por sua liberdade, otimismo e sabedoria. Sagitarianos são aventureiros, confiantes e sempre buscam expandir seus horizontes.</descricao>
+    </signo>
+
+    <signo>
+        <signoNome>Capricórnio</signoNome>
+        <dataInicio>22/12</dataInicio>
+        <dataFim>19/01</dataFim>
+        <descricao>Capricórnio é um signo de terra, representando responsabilidade, ambição e disciplina. Capricornianos são determinados, práticos e dedicados ao sucesso profissional.</descricao>
+    </signo>
+
+    <signo>
+        <signoNome>Aquário</signoNome>
+        <dataInicio>20/01</dataInicio>
+        <dataFim>18/02</dataFim>
+        <descricao>Aquário é um signo de ar, simbolizando inovação, liberdade e humanitarismo. Aquarianos são progressistas, independentes e dedicados a fazer diferença no mundo.</descricao>
+    </signo>
+
+    <signo>
+        <signoNome>Peixes</signoNome>
+        <dataInicio>19/02</dataInicio>
+        <dataFim>20/03</dataFim>
+        <descricao>Peixes é um signo de água, conhecido por sua compaixão, criatividade e intuição. Piscianos são sonhadores, sensuais e possuidores de grande empatia pelos outros.</descricao>
+    </signo>
+</signos>
